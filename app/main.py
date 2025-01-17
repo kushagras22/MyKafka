@@ -8,10 +8,16 @@ def create_message(correlation_id):
     return message_size + correlation_id_bytes  # Combine message_size and correlation_id
 
 def handle_client(client):
-    client.recv(1024)
-    client.sendall(create_message(7))  # Send response with hard-coded correlation_id of 7
-    client.close()
+    try:
+        client.recv(1024)  # Receive data from the client
+        response = create_message(7)  # Create response with hard-coded correlation_id of 7
+        client.sendall(response)  # Send the response to the client
+    except Exception as e:
+        print(f"Error handling client: {e}")  # Log any errors
+    finally:
+        client.close()  # Ensure the client connection is closed
 
+# ... existing code ...
 
 
 def main():
