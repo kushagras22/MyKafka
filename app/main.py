@@ -12,7 +12,6 @@ def handle_client(client):
     client.sendall(create_message(7))  # Send response with hard-coded correlation_id of 7
     client.close()
 
-# ... existing code ...
 
 
 def main():
