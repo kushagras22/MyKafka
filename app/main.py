@@ -21,7 +21,7 @@ def handle_client(client):
 
 
 def main():
-    server = socket.create_server(("localhost", 9092), reuse_port=True)
+    server = socket.create_server(("localhost", 9092))
     server.accept() # wait for client
 
     while True:
