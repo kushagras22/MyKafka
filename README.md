@@ -46,5 +46,5 @@ The [website](website/) folder has a Next.js site that walks through this workfl
 ```sh
 cd website
 npm install
-npm run dev   # http://localhost:3000
+npm run dev   
 ```
