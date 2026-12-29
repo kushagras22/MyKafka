@@ -24,7 +24,7 @@ export default function Header() {
 
   return (
     <header className="header">
-      <RollButton href="#top" variant="plain" className="logo" onClick={() => setOpen(false)}>MyKafka</RollButton>
+      <RollButton href="/" variant="plain" className="logo" onClick={() => setOpen(false)}>MyKafka</RollButton>
       <nav className="nav-wide" aria-label="Sections">
         {NAV.map((item) => (
           <RollButton key={item.href} href={item.href} variant="plain">{item.label}</RollButton>

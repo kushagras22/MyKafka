@@ -4,13 +4,20 @@ import Hero from "@/components/Hero";
 import Playground from "@/components/Playground";
 import RollButton from "@/components/RollButton";
 import Workflow from "@/components/Workflow";
-import { BATCH, LIMITS, NAV, RECORD_TYPES, REPO, REQUESTS } from "@/data/content";
+import { BATCH, LIMITS, NAV, RECORD_TYPES, REPO, REQUESTS, SECTIONS } from "@/data/content";
 
 const COMMANDS = `git clone ${REPO}.git
 cd MyKafka
 python3 -m app.main`;
 
 const headerBytes = BATCH.reduce((n, f) => n + f.bytes, 0);
+
+/** "/" and one static page per section; anything else is a 404. */
+export const dynamicParams = false;
+export const generateStaticParams = () => [{ section: [] }, ...SECTIONS.map((id) => ({ section: [id] }))];
+
+/** Runs while the page loads, so opening /workflow directly never flashes the hero first. */
+const OPEN_AT_SECTION = `document.getElementById(location.pathname.split("/")[1])?.scrollIntoView({ behavior: "instant" })`;
 
 export default function Page() {
   return (
@@ -114,8 +121,9 @@ export default function Page() {
             <RollButton key={item.href} href={item.href} variant="plain">{item.label}</RollButton>
           ))}
         </nav>
-        <RollButton href="#top" variant="plain" className="wordmark">MyKafka</RollButton>
+        <RollButton href="/" variant="plain" className="wordmark">MyKafka</RollButton>
       </footer>
+      <script dangerouslySetInnerHTML={{ __html: OPEN_AT_SECTION }} />
     </>
   );
 }

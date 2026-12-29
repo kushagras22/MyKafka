@@ -26,6 +26,19 @@ function Row({ text }: { text: string }) {
   );
 }
 
+/** Scrolls to the section a route such as /workflow names, without loading the page again. */
+function openSection(event: React.MouseEvent, route: string) {
+  if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const section = document.getElementById(route.slice(1) || "top");
+  if (!section) return;
+  event.preventDefault();
+  if (location.pathname !== route || location.hash) history.pushState(null, "", route);
+  section.scrollIntoView();
+  // Keyboard users continue from the section, as they would after a normal in-page link.
+  section.tabIndex = -1;
+  section.focus({ preventScroll: true });
+}
+
 /**
  * Every clickable control on the site. The label rolls up on hover and on
  * keyboard focus; on touch screens, which have no hover, it rolls on tap.
@@ -57,7 +70,15 @@ export default function RollButton({
   if (href) {
     const external = href.startsWith("http");
     return (
-      <a {...shared} href={href} {...(external && { target: "_blank", rel: "noreferrer" })}>
+      <a
+        {...shared}
+        href={href}
+        onClick={(event) => {
+          onClick?.();
+          if (!external) openSection(event, href);
+        }}
+        {...(external && { target: "_blank", rel: "noreferrer" })}
+      >
         {label}
       </a>
     );

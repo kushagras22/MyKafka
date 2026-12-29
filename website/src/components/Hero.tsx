@@ -35,8 +35,8 @@ export default function Hero() {
             between a client’s first byte and the broker’s last.
           </p>
           <div className="row">
-            <RollButton href="#workflow" variant="solid">See the workflow</RollButton>
-            <RollButton href="#try">Try a request</RollButton>
+            <RollButton href="/workflow" variant="solid">See the workflow</RollButton>
+            <RollButton href="/try">Try a request</RollButton>
           </div>
         </div>
       </div>
@@ -50,7 +50,8 @@ export default function Hero() {
                   <RollValue key={i} value={hex(b)} delay={row * 70 + i * 45} />
                 ))}
               </span>
-              <span className="field-value">{f.value}</span>
+              {/* The API is named below the tiles; repeating it here wraps on phones and shifts the page. */}
+              <span className="field-value">{f.kind === "key" ? APIS[api].key : f.value}</span>
             </div>
           ))}
         </div>

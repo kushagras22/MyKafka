@@ -3,12 +3,15 @@ export const REPO = "https://github.com/kushagras22/MyKafka";
 const COMMIT = "b7d27628f460ae10361ee39295bcec253e54ad3a";
 export const source = (path: string, from: number, to: number) => `${REPO}/blob/${COMMIT}/${path}#L${from}-L${to}`;
 
+/** Section ids on the page. Each one is also a route: /workflow opens the page at that section. */
+export const SECTIONS = ["what", "workflow", "try", "log", "limits", "run"];
+
 export const NAV = [
-  { label: "What it does", href: "#what" },
-  { label: "Workflow", href: "#workflow" },
-  { label: "Try a request", href: "#try" },
-  { label: "The log", href: "#log" },
-  { label: "Limits", href: "#limits" },
+  { label: "What it does", href: "/what" },
+  { label: "Workflow", href: "/workflow" },
+  { label: "Try a request", href: "/try" },
+  { label: "The log", href: "/log" },
+  { label: "Limits", href: "/limits" },
 ];
 
 export interface Step {
