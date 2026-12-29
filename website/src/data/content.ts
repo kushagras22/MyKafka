@@ -1,6 +1,6 @@
 export const REPO = "https://github.com/kushagras22/MyKafka";
 /** Pinned so the line numbers keep pointing at the code described here. */
-const COMMIT = "b6cae8922111c195db0f861ab25f75fe45716dc8";
+const COMMIT = "b7d27628f460ae10361ee39295bcec253e54ad3a";
 export const source = (path: string, from: number, to: number) => `${REPO}/blob/${COMMIT}/${path}#L${from}-L${to}`;
 
 export const NAV = [
